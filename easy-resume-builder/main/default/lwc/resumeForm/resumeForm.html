@@ -1,5 +1,5 @@
 <template>
-    <div class="form-container">
+    <div class={formContainerClass}>
         <div class="stepper">
             <template for:each={steps} for:item="step">
                 <div key={step.number} class={step.className} data-step={step.number} onclick={handleStepClick}>
@@ -51,7 +51,7 @@
                         <div class="form-group full-width">
                             <label class="form-label">Professional Summary</label>
                             <textarea class="form-input form-textarea" value={formData.summary}
-                                      data-field="summary" onchange={handleInputChange}
+                                      data-field="summary" oninput={handleInputChange}
                                       placeholder="A brief summary of your professional background..."></textarea>
                         </div>
                     </div>
@@ -118,7 +118,7 @@
                                     </label>
                                     <textarea class="form-input form-textarea" value={exp.description}
                                               data-id={exp.id} data-field="description" data-section="experiences"
-                                              onchange={handleRepeaterChange} placeholder="Describe your responsibilities..."></textarea>
+                                              oninput={handleRepeaterChange} placeholder="Describe your responsibilities..."></textarea>
                                 </div>
                                 <button class="btn-remove" data-id={exp.id} data-section="experiences" onclick={handleRemoveItem}>
                                     <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon>

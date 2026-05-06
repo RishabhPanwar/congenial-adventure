@@ -3,9 +3,17 @@ global without sharing class ResumeSelfRegHandler implements Auth.ConfigurableSe
     public class RegException extends Exception {}
 
     global Id createUser(Id accountId, Id profileId, Map<SObjectField, String> registrationAttributes, String password) {
-        String firstName = registrationAttributes.get(Schema.User.FirstName);
-        String lastName = registrationAttributes.get(Schema.User.LastName);
-        String email = registrationAttributes.get(Schema.User.Email);
+        String firstName;
+        String lastName;
+        String email;
+
+        for (SObjectField field : registrationAttributes.keySet()) {
+            String fieldName = field.getDescribe().getName();
+            String val = registrationAttributes.get(field);
+            if (fieldName == 'FirstName') firstName = val;
+            else if (fieldName == 'LastName') lastName = val;
+            else if (fieldName == 'Email') email = val;
+        }
 
         if (String.isBlank(lastName)) {
             throw new RegException('Last name is required.');
@@ -14,7 +22,6 @@ global without sharing class ResumeSelfRegHandler implements Auth.ConfigurableSe
             throw new RegException('Email is required.');
         }
 
-        // Use the shared business account provided by NetworkSelfRegistration.AccountId
         Id parentAccountId = accountId;
         if (parentAccountId == null) {
             List<Account> accts = [SELECT Id FROM Account WHERE Name = 'MyResume Community Users' LIMIT 1];

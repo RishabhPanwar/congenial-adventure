@@ -33,7 +33,7 @@ public without sharing class ResumeController {
         return buildWrapper(r);
     }
 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static ResumeWrapper getMyResume() {
         Id currentUserId = UserInfo.getUserId();
         List<Resume__c> resumes = [
@@ -77,17 +77,35 @@ public without sharing class ResumeController {
         ResumeFormData formData = (ResumeFormData) JSON.deserialize(resumeJson, ResumeFormData.class);
         Id currentUserId = UserInfo.getUserId();
 
-        Resume__c resume = new Resume__c();
-        resume.User__c = currentUserId;
+        List<Resume__c> existing = [SELECT Id, URL_Slug__c FROM Resume__c WHERE User__c = :currentUserId LIMIT 1];
+        Resume__c resume;
+        Boolean isUpdate = !existing.isEmpty();
+
+        if (isUpdate) {
+            resume = existing[0];
+        } else {
+            resume = new Resume__c();
+            resume.User__c = currentUserId;
+            resume.URL_Slug__c = generateSlug(formData.fullName);
+        }
+
         resume.Full_Name__c = formData.fullName;
         resume.Title__c = formData.title;
         resume.Email__c = formData.email;
         resume.Phone__c = formData.phone;
         resume.Location__c = formData.location;
         resume.Summary__c = formData.summary;
-        resume.URL_Slug__c = generateSlug(formData.fullName);
         resume.Name = formData.fullName + ' Resume';
-        insert resume;
+
+        if (isUpdate) {
+            update resume;
+            delete [SELECT Id FROM Resume_Skill__c WHERE Resume__c = :resume.Id];
+            delete [SELECT Id FROM Resume_Experience__c WHERE Resume__c = :resume.Id];
+            delete [SELECT Id FROM Resume_Certification__c WHERE Resume__c = :resume.Id];
+            delete [SELECT Id FROM Resume_Link__c WHERE Resume__c = :resume.Id];
+        } else {
+            insert resume;
+        }
 
         if (formData.skills != null && !formData.skills.isEmpty()) {
             List<Resume_Skill__c> skills = new List<Resume_Skill__c>();
@@ -158,6 +176,33 @@ public without sharing class ResumeController {
     @AuraEnabled(cacheable=true)
     public static Boolean isAuthenticated() {
         return !Auth.CommunitiesUtil.isGuestUser();
+    }
+
+    @AuraEnabled
+    public static UserProfileWrapper getUserProfile() {
+        Id userId = UserInfo.getUserId();
+        User u = [SELECT Id, FirstName, LastName, Email, Username, Phone, SmallPhotoUrl
+                  FROM User WHERE Id = :userId LIMIT 1];
+        UserProfileWrapper profile = new UserProfileWrapper();
+        profile.userId = u.Id;
+        profile.firstName = u.FirstName;
+        profile.lastName = u.LastName;
+        profile.email = u.Email;
+        profile.username = u.Username;
+        profile.phone = u.Phone;
+        profile.photoUrl = u.SmallPhotoUrl;
+        return profile;
+    }
+
+    @AuraEnabled
+    public static UserProfileWrapper updateUserProfile(String firstName, String lastName, String phone) {
+        Id userId = UserInfo.getUserId();
+        User u = new User(Id = userId);
+        u.FirstName = firstName;
+        u.LastName = lastName;
+        u.Phone = phone;
+        update u;
+        return getUserProfile();
     }
 
     private static String generateSlug(String fullName) {
@@ -245,5 +290,15 @@ public without sharing class ResumeController {
         public String label;
         public String url;
         public String iconName;
+    }
+
+    public class UserProfileWrapper {
+        @AuraEnabled public Id userId;
+        @AuraEnabled public String firstName;
+        @AuraEnabled public String lastName;
+        @AuraEnabled public String email;
+        @AuraEnabled public String username;
+        @AuraEnabled public String phone;
+        @AuraEnabled public String photoUrl;
     }
 }

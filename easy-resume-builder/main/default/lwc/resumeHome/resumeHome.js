@@ -2,6 +2,8 @@ import { LightningElement, wire } from 'lwc';
 import getMyResume from '@salesforce/apex/ResumeController.getMyResume';
 import isAuthenticated from '@salesforce/apex/ResumeController.isAuthenticated';
 import togglePublicAccess from '@salesforce/apex/ResumeController.togglePublicAccess';
+import getUserProfile from '@salesforce/apex/ResumeController.getUserProfile';
+import updateUserProfile from '@salesforce/apex/ResumeController.updateUserProfile';
 import BasePath from '@salesforce/community/basePath';
 
 export default class ResumeHome extends LightningElement {
@@ -9,13 +11,52 @@ export default class ResumeHome extends LightningElement {
     isAuthenticated = false;
     resume = null;
     activeTab = 'myResume';
+    isDark = false;
+    userProfile = {};
+    isEditing = false;
+    isSaving = false;
+    editFirstName = '';
+    editLastName = '';
+    editPhone = '';
+
+    connectedCallback() {
+        this.isDark = localStorage.getItem('resumeTheme') === 'dark';
+        if (this.isDark) {
+            this.applyDarkToHost(true);
+        }
+        this._themeHandler = this.handleThemeEvent.bind(this);
+        this._profileHandler = this.handleProfileEvent.bind(this);
+        window.addEventListener('themechange', this._themeHandler);
+        window.addEventListener('showprofile', this._profileHandler);
+    }
+
+    disconnectedCallback() {
+        window.removeEventListener('themechange', this._themeHandler);
+        window.removeEventListener('showprofile', this._profileHandler);
+    }
+
+    handleThemeEvent(event) {
+        this.isDark = event.detail.theme === 'dark';
+        this.applyDarkToHost(this.isDark);
+    }
+
+    applyDarkToHost(dark) {
+        const host = this.template.host;
+        if (host) {
+            host.style.backgroundColor = dark ? '#0f172a' : '';
+        }
+    }
+
+    handleProfileEvent() {
+        this.activeTab = 'profile';
+    }
 
     @wire(isAuthenticated)
     wiredAuth({ data, error }) {
         if (data !== undefined) {
             this.isAuthenticated = data;
             if (data) {
-                this.loadResume();
+                this.loadData();
             } else {
                 this.isLoading = false;
             }
@@ -24,21 +65,31 @@ export default class ResumeHome extends LightningElement {
         }
     }
 
-    loadResume() {
-        getMyResume()
-            .then(result => {
-                this.resume = result;
-            })
-            .catch(() => {
-                this.resume = null;
-            })
-            .finally(() => {
-                this.isLoading = false;
-            });
+    loadData() {
+        Promise.all([
+            getMyResume(),
+            getUserProfile()
+        ]).then(([resumeResult, profileResult]) => {
+            this.resume = resumeResult;
+            this.userProfile = profileResult || {};
+        }).catch(() => {
+            this.resume = null;
+            this.userProfile = {};
+        }).finally(() => {
+            this.isLoading = false;
+        });
+    }
+
+    get appShellClass() {
+        return `app-shell ${this.isDark ? 'dark' : ''}`;
     }
 
     get hasResume() {
         return this.resume !== null;
+    }
+
+    get showProfile() {
+        return this.activeTab === 'profile';
     }
 
     get showMyResume() {
@@ -53,21 +104,27 @@ export default class ResumeHome extends LightningElement {
         return this.hasResume ? 'Edit Resume' : 'Create Resume';
     }
 
-    get myResumeTabClass() {
-        return `tab-btn ${this.activeTab === 'myResume' ? 'active' : ''}`;
+    get resumeNavClass() {
+        return `nav-item ${this.activeTab === 'myResume' ? 'active' : ''}`;
     }
 
-    get createResumeTabClass() {
-        return `tab-btn ${this.activeTab === 'create' ? 'active' : ''}`;
-    }
-
-    get tabIndicatorStyle() {
-        return this.activeTab === 'myResume' ? 'left: 0%;' : 'left: 50%;';
+    get createNavClass() {
+        return `nav-item ${this.activeTab === 'create' ? 'active' : ''}`;
     }
 
     get initials() {
         if (!this.resume?.fullName) return '?';
         return this.resume.fullName.split(' ').map(w => w[0]).join('').toUpperCase().substring(0, 2);
+    }
+
+    get userInitials() {
+        const f = this.userProfile?.firstName?.[0] || '';
+        const l = this.userProfile?.lastName?.[0] || '';
+        return (f + l).toUpperCase() || '?';
+    }
+
+    get phoneDisplay() {
+        return this.userProfile?.phone || '—';
     }
 
     get skillCount() {
@@ -93,6 +150,61 @@ export default class ResumeHome extends LightningElement {
         return `${origin}${base}/article?slug=${this.resume.urlSlug}`;
     }
 
+    handleMyResumeTab() {
+        this.activeTab = 'myResume';
+    }
+
+    handleCreateTab() {
+        this.activeTab = 'create';
+    }
+
+    handleEditProfile() {
+        this.editFirstName = this.userProfile.firstName || '';
+        this.editLastName = this.userProfile.lastName || '';
+        this.editPhone = this.userProfile.phone || '';
+        this.isEditing = true;
+    }
+
+    handleCancelEdit() {
+        this.isEditing = false;
+    }
+
+    handleFirstNameChange(event) {
+        this.editFirstName = event.target.value;
+    }
+
+    handleLastNameChange(event) {
+        this.editLastName = event.target.value;
+    }
+
+    handlePhoneChange(event) {
+        this.editPhone = event.target.value;
+    }
+
+    handleSaveProfile() {
+        if (!this.editLastName.trim()) {
+            this.showToast('Last name is required');
+            return;
+        }
+        this.isSaving = true;
+        updateUserProfile({
+            firstName: this.editFirstName,
+            lastName: this.editLastName,
+            phone: this.editPhone
+        })
+            .then(result => {
+                this.userProfile = result;
+                this.isEditing = false;
+                this.showToast('Profile updated successfully', 'success');
+            })
+            .catch(error => {
+                this.showToast(error.body?.message || 'Failed to update profile');
+            })
+            .finally(() => {
+                this.isSaving = false;
+            });
+    }
+
     handleTogglePublic(event) {
         const newValue = event.target.checked;
         togglePublicAccess({ resumeId: this.resume.id, isPublic: newValue })
@@ -111,28 +223,18 @@ export default class ResumeHome extends LightningElement {
         });
     }
 
-    showToast(message, variant) {
-        const el = document.createElement('div');
-        el.className = 'custom-toast';
-        el.textContent = message;
-        const bg = variant === 'success' ? '#10b981' : '#ef4444';
-        el.style.cssText = `position:fixed;top:20px;left:50%;transform:translateX(-50%);background:${bg};color:#fff;padding:0.75rem 1.5rem;border-radius:8px;font-size:0.875rem;z-index:9999;animation:slideDown 0.3s ease`;
-        document.body.appendChild(el);
-        // eslint-disable-next-line @lwc/lwc/no-async-operation
-        setTimeout(() => el.remove(), 3000);
-    }
-
-    handleMyResumeTab() {
-        this.activeTab = 'myResume';
-    }
-
-    handleCreateTab() {
-        this.activeTab = 'create';
-    }
-
     handleResumeSaved() {
         this.activeTab = 'myResume';
         this.isLoading = true;
-        this.loadResume();
+        this.loadData();
+    }
+
+    showToast(message, variant) {
+        const el = document.createElement('div');
+        el.textContent = message;
+        const bg = variant === 'success' ? '#10b981' : '#ef4444';
+        el.style.cssText = `position:fixed;top:24px;right:24px;background:${bg};color:#fff;padding:0.875rem 1.5rem;border-radius:10px;font-size:0.875rem;font-weight:500;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,0.15)`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
     }
 }

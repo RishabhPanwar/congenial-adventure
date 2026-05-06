@@ -364,6 +364,34 @@
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* Dark Theme */
+.form-container.dark {
+    --color-text: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --color-surface: #1e293b;
+    --color-bg: #0f172a;
+    --color-border: #334155;
+}
+
+.form-container.dark .form-input {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #334155;
+}
+
+.form-container.dark .form-input::placeholder {
+    color: #64748b;
+}
+
+.form-container.dark .repeater-item {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+.form-container.dark .checkbox-label {
+    color: #94a3b8;
+}
+
 @media (max-width: 640px) {
     .stepper {
         padding: 1rem;

@@ -1,0 +1,152 @@
+:host {
+    display: block;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.625rem 2rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.site-header.dark {
+    background: #1e293b;
+    border-bottom-color: #334155;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.875rem;
+}
+
+.brand-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.site-header.dark .brand-name {
+    color: #f1f5f9;
+}
+
+.header-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.welcome-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.site-header.dark .welcome-text {
+    color: #94a3b8;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.site-header.dark .header-btn {
+    border-color: #334155;
+    background: #1e293b;
+}
+
+.header-btn:hover {
+    background: #eef2ff;
+    border-color: #6366f1;
+}
+
+.site-header.dark .header-btn:hover {
+    background: #334155;
+    border-color: #6366f1;
+}
+
+.header-btn-icon {
+    width: 18px;
+    height: 18px;
+    color: #475569;
+}
+
+.site-header.dark .header-btn-icon {
+    color: #94a3b8;
+}
+
+.header-btn:hover .header-btn-icon {
+    color: #6366f1;
+}
+
+.btn-login {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: #6366f1;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-login:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        padding: 0.5rem 1rem;
+    }
+
+    .header-center {
+        display: none;
+    }
+
+    .brand-name {
+        display: none;
+    }
+}

@@ -1,4 +1,4 @@
-import { LightningElement, track } from 'lwc';
+import { LightningElement, api, track } from 'lwc';
 import saveResume from '@salesforce/apex/ResumeController.saveResume';
 
 export default class ResumeForm extends LightningElement {
@@ -6,6 +6,21 @@ export default class ResumeForm extends LightningElement {
     totalSteps = 4;
     isSaving = false;
     idCounter = 0;
+    _resumeData = null;
+    _initialized = false;
+    isDark = false;
+
+    @api
+    get resumeData() {
+        return this._resumeData;
+    }
+    set resumeData(value) {
+        this._resumeData = value;
+        if (value && !this._initialized) {
+            this._initialized = true;
+            this.prefillFromResume(value);
+        }
+    }
 
     @track formData = {
         fullName: '',
@@ -19,6 +34,83 @@ export default class ResumeForm extends LightningElement {
         certifications: [],
         links: []
     };
+
+    connectedCallback() {
+        this.isDark = localStorage.getItem('resumeTheme') === 'dark';
+        this._themeHandler = (e) => { this.isDark = e.detail.theme === 'dark'; };
+        window.addEventListener('themechange', this._themeHandler);
+    }
+
+    disconnectedCallback() {
+        window.removeEventListener('themechange', this._themeHandler);
+    }
+
+    prefillFromResume(resume) {
+        this.formData = {
+            fullName: resume.fullName || '',
+            title: resume.title || '',
+            email: resume.email || '',
+            phone: resume.phone || '',
+            location: resume.location || '',
+            summary: resume.summary || '',
+            skills: (resume.skills || []).map(s => ({
+                id: this.generateId(),
+                name: s.Name || '',
+                category: s.Category__c || ''
+            })),
+            experiences: (resume.experiences || []).map(e => ({
+                id: this.generateId(),
+                company: e.Name || '',
+                role: e.Role__c || '',
+                description: e.Description__c || '',
+                startDate: e.Start_Date__c || '',
+                endDate: e.End_Date__c || '',
+                isCurrent: e.Is_Current__c || false
+            })),
+            certifications: (resume.certifications || []).map(c => ({
+                id: this.generateId(),
+                name: c.Name || '',
+                issuingOrg: c.Issuing_Organization__c || '',
+                dateAchieved: c.Date_Achieved__c || '',
+                credentialUrl: c.Credential_URL__c || ''
+            })),
+            links: (resume.links || []).map(l => ({
+                id: this.generateId(),
+                label: l.Name || '',
+                url: l.URL__c || '',
+                iconName: l.Icon_Name__c || ''
+            }))
+        };
+        this._summaryNeedsSync = true;
+    }
+
+    renderedCallback() {
+        if (this._summaryNeedsSync && this.formData.summary) {
+            const textarea = this.template.querySelector('textarea[data-field="summary"]');
+            if (textarea) {
+                textarea.value = this.formData.summary;
+                this._summaryNeedsSync = false;
+            }
+        }
+        if (this._expDescNeedsSync) {
+            const textareas = this.template.querySelectorAll('textarea[data-field="description"]');
+            if (textareas.length > 0) {
+                this.formData.experiences.forEach(exp => {
+                    if (exp.description) {
+                        const ta = this.template.querySelector(`textarea[data-id="${exp.id}"][data-field="description"]`);
+                        if (ta && !ta.value) {
+                            ta.value = exp.description;
+                        }
+                    }
+                });
+                this._expDescNeedsSync = false;
+            }
+        }
+    }
+
+    get formContainerClass() {
+        return `form-container ${this.isDark ? 'dark' : ''}`;
+    }
 
     get steps() {
         const labels = ['Details', 'Skills', 'Experience', 'Certs & Links'];
@@ -93,6 +185,9 @@ export default class ResumeForm extends LightningElement {
         const step = parseInt(event.currentTarget.dataset.step, 10);
         if (step < this.currentStep) {
             this.currentStep = step;
+            if (step === 3) {
+                this._expDescNeedsSync = true;
+            }
         }
     }
 
@@ -103,12 +198,21 @@ export default class ResumeForm extends LightningElement {
         }
         if (this.currentStep < this.totalSteps) {
             this.currentStep++;
+            if (this.currentStep === 3) {
+                this._expDescNeedsSync = true;
+            }
         }
     }
 
     handlePrev() {
         if (this.currentStep > 1) {
             this.currentStep--;
+            if (this.currentStep === 1) {
+                this._summaryNeedsSync = true;
+            }
+            if (this.currentStep === 3) {
+                this._expDescNeedsSync = true;
+            }
         }
     }
 
@@ -122,13 +226,26 @@ export default class ResumeForm extends LightningElement {
         const payload = {
             ...this.formData,
             skills: this.formData.skills.filter(s => s.name),
-            experiences: this.formData.experiences.filter(e => e.company && e.role),
-            certifications: this.formData.certifications.filter(c => c.name),
-            links: this.formData.links.filter(l => l.label && l.url)
+            experiences: this.formData.experiences
+                .filter(e => e.company || e.role)
+                .map(e => ({
+                    ...e,
+                    startDate: e.startDate || null,
+                    endDate: e.endDate || null
+                })),
+            certifications: this.formData.certifications
+                .filter(c => c.name)
+                .map(c => ({
+                    ...c,
+                    dateAchieved: c.dateAchieved || null
+                })),
+            links: this.formData.links.filter(l => l.label || l.url)
         };
 
         saveResume({ resumeJson: JSON.stringify(payload) })
             .then(() => {
+                this.showToast('Resume saved successfully!', 'success');
+                this._initialized = false;
                 this.dispatchEvent(new CustomEvent('saved'));
             })
             .catch(error => {
@@ -139,14 +256,12 @@ export default class ResumeForm extends LightningElement {
             });
     }
 
-    showToast(message) {
-        // Simple inline toast for LWR sites (no lightning/platformShowToastEvent)
+    showToast(message, variant) {
         const el = document.createElement('div');
-        el.className = 'custom-toast';
         el.textContent = message;
-        el.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#ef4444;color:#fff;padding:0.75rem 1.5rem;border-radius:8px;font-size:0.875rem;z-index:9999;animation:slideDown 0.3s ease';
+        const bg = variant === 'success' ? '#10b981' : '#ef4444';
+        el.style.cssText = `position:fixed;top:24px;right:24px;background:${bg};color:#fff;padding:0.875rem 1.5rem;border-radius:10px;font-size:0.875rem;font-weight:500;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,0.15)`;
         document.body.appendChild(el);
-        // eslint-disable-next-line @lwc/lwc/no-async-operation
         setTimeout(() => el.remove(), 3000);
     }
 }
