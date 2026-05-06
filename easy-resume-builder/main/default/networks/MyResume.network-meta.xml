@@ -43,7 +43,7 @@
         <forgotPasswordPageOverrideSetting>Designer</forgotPasswordPageOverrideSetting>
         <homePageOverrideSetting>Designer</homePageOverrideSetting>
         <loginPageOverrideSetting>Designer</loginPageOverrideSetting>
-        <selfRegProfilePageOverrideSetting>Designer</selfRegProfilePageOverrideSetting>
+        <selfRegProfilePageOverrideSetting>Configurable</selfRegProfilePageOverrideSetting>
     </networkPageOverrides>
     <picassoSite>MyResume1</picassoSite>
     <selfRegistration>true</selfRegistration>
