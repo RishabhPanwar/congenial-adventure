@@ -1,0 +1,62 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Article",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"a1b2c3d4-e5f6-4890-abcd-ef1234567890\",\"columns\":[{\"UUID\":\"b2c3d4e5-f6a7-4901-bcde-f12345678901\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : { },
+              "definition" : "c:resumePage",
+              "id" : "c3d4e5f6-a7b8-4012-9def-234567890abc",
+              "type" : "component"
+            } ],
+            "id" : "b2c3d4e5-f6a7-4901-bcde-f12345678901",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "a1b2c3d4-e5f6-4890-abcd-ef1234567890",
+          "type" : "component"
+        } ],
+        "id" : "d4e5f6a7-b8c9-4123-9def-456789012abc",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "pageTitle" : "Resume",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "e5f6a7b8-c9d0-4234-9abc-567890123def",
+          "type" : "component"
+        } ],
+        "id" : "f6a7b8c9-d0e1-4345-9abc-678901234def",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "01234567-89ab-4def-9123-456789abcdef",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-article"
+  },
+  "urlName" : "article"
+}

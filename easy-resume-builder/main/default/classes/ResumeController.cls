@@ -1,4 +1,4 @@
-public with sharing class ResumeController {
+public without sharing class ResumeController {
 
     @AuraEnabled(cacheable=true)
     public static ResumeWrapper getResumeBySlug(String urlSlug) {
