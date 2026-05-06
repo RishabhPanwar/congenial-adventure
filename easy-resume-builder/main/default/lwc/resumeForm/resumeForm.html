@@ -1,0 +1,219 @@
+<template>
+    <div class="form-container">
+        <div class="stepper">
+            <template for:each={steps} for:item="step">
+                <div key={step.number} class={step.className} data-step={step.number} onclick={handleStepClick}>
+                    <div class="step-circle">
+                        <template if:true={step.completed}>
+                            <lightning-icon icon-name="utility:check" size="xx-small" class="check-icon"></lightning-icon>
+                        </template>
+                        <template if:false={step.completed}>
+                            {step.number}
+                        </template>
+                    </div>
+                    <span class="step-label">{step.label}</span>
+                </div>
+            </template>
+        </div>
+
+        <div class="form-body">
+            <!-- Step 1: Personal Details -->
+            <template if:true={isStep1}>
+                <div class="step-content fade-in">
+                    <h2 class="step-title">Personal Details</h2>
+                    <p class="step-desc">Let's start with your basic information</p>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" value={formData.fullName}
+                                   data-field="fullName" onchange={handleInputChange} placeholder="John Doe" required/>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Professional Title *</label>
+                            <input type="text" class="form-input" value={formData.title}
+                                   data-field="title" onchange={handleInputChange} placeholder="Senior Software Engineer"/>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" value={formData.email}
+                                   data-field="email" onchange={handleInputChange} placeholder="john@example.com"/>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-input" value={formData.phone}
+                                   data-field="phone" onchange={handleInputChange} placeholder="+1 234 567 890"/>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Location</label>
+                            <input type="text" class="form-input" value={formData.location}
+                                   data-field="location" onchange={handleInputChange} placeholder="San Francisco, CA"/>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Professional Summary</label>
+                            <textarea class="form-input form-textarea" value={formData.summary}
+                                      data-field="summary" onchange={handleInputChange}
+                                      placeholder="A brief summary of your professional background..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Step 2: Skills -->
+            <template if:true={isStep2}>
+                <div class="step-content fade-in">
+                    <h2 class="step-title">Skills</h2>
+                    <p class="step-desc">Add your technical and professional skills</p>
+
+                    <div class="repeater">
+                        <template for:each={formData.skills} for:item="skill">
+                            <div key={skill.id} class="repeater-item slide-in">
+                                <div class="repeater-fields">
+                                    <input type="text" class="form-input" value={skill.name}
+                                           data-id={skill.id} data-field="name" data-section="skills"
+                                           onchange={handleRepeaterChange} placeholder="Skill name"/>
+                                    <input type="text" class="form-input" value={skill.category}
+                                           data-id={skill.id} data-field="category" data-section="skills"
+                                           onchange={handleRepeaterChange} placeholder="Category (e.g. Programming)"/>
+                                </div>
+                                <button class="btn-remove" data-id={skill.id} data-section="skills" onclick={handleRemoveItem}>
+                                    <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    <button class="btn-add" data-section="skills" onclick={handleAddItem}>
+                        <lightning-icon icon-name="utility:add" size="xx-small"></lightning-icon>
+                        Add Skill
+                    </button>
+                </div>
+            </template>
+
+            <!-- Step 3: Experience -->
+            <template if:true={isStep3}>
+                <div class="step-content fade-in">
+                    <h2 class="step-title">Experience</h2>
+                    <p class="step-desc">Add your work experience</p>
+
+                    <div class="repeater">
+                        <template for:each={formData.experiences} for:item="exp">
+                            <div key={exp.id} class="repeater-item repeater-item-lg slide-in">
+                                <div class="repeater-fields-grid">
+                                    <input type="text" class="form-input" value={exp.company}
+                                           data-id={exp.id} data-field="company" data-section="experiences"
+                                           onchange={handleRepeaterChange} placeholder="Company name"/>
+                                    <input type="text" class="form-input" value={exp.role}
+                                           data-id={exp.id} data-field="role" data-section="experiences"
+                                           onchange={handleRepeaterChange} placeholder="Your role"/>
+                                    <input type="date" class="form-input" value={exp.startDate}
+                                           data-id={exp.id} data-field="startDate" data-section="experiences"
+                                           onchange={handleRepeaterChange}/>
+                                    <input type="date" class="form-input" value={exp.endDate}
+                                           data-id={exp.id} data-field="endDate" data-section="experiences"
+                                           onchange={handleRepeaterChange} disabled={exp.isCurrent}/>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" checked={exp.isCurrent}
+                                               data-id={exp.id} data-field="isCurrent" data-section="experiences"
+                                               onchange={handleCheckboxChange}/>
+                                        Currently working here
+                                    </label>
+                                    <textarea class="form-input form-textarea" value={exp.description}
+                                              data-id={exp.id} data-field="description" data-section="experiences"
+                                              onchange={handleRepeaterChange} placeholder="Describe your responsibilities..."></textarea>
+                                </div>
+                                <button class="btn-remove" data-id={exp.id} data-section="experiences" onclick={handleRemoveItem}>
+                                    <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    <button class="btn-add" data-section="experiences" onclick={handleAddItem}>
+                        <lightning-icon icon-name="utility:add" size="xx-small"></lightning-icon>
+                        Add Experience
+                    </button>
+                </div>
+            </template>
+
+            <!-- Step 4: Certifications & Links -->
+            <template if:true={isStep4}>
+                <div class="step-content fade-in">
+                    <h2 class="step-title">Certifications & Links</h2>
+                    <p class="step-desc">Add certifications and useful links</p>
+
+                    <h3 class="section-subtitle">Certifications</h3>
+                    <div class="repeater">
+                        <template for:each={formData.certifications} for:item="cert">
+                            <div key={cert.id} class="repeater-item slide-in">
+                                <div class="repeater-fields">
+                                    <input type="text" class="form-input" value={cert.name}
+                                           data-id={cert.id} data-field="name" data-section="certifications"
+                                           onchange={handleRepeaterChange} placeholder="Certification name"/>
+                                    <input type="text" class="form-input" value={cert.issuingOrg}
+                                           data-id={cert.id} data-field="issuingOrg" data-section="certifications"
+                                           onchange={handleRepeaterChange} placeholder="Issuing organization"/>
+                                    <input type="date" class="form-input" value={cert.dateAchieved}
+                                           data-id={cert.id} data-field="dateAchieved" data-section="certifications"
+                                           onchange={handleRepeaterChange}/>
+                                    <input type="url" class="form-input" value={cert.credentialUrl}
+                                           data-id={cert.id} data-field="credentialUrl" data-section="certifications"
+                                           onchange={handleRepeaterChange} placeholder="Credential URL (optional)"/>
+                                </div>
+                                <button class="btn-remove" data-id={cert.id} data-section="certifications" onclick={handleRemoveItem}>
+                                    <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    <button class="btn-add" data-section="certifications" onclick={handleAddItem}>
+                        <lightning-icon icon-name="utility:add" size="xx-small"></lightning-icon>
+                        Add Certification
+                    </button>
+
+                    <h3 class="section-subtitle mt-2">Links</h3>
+                    <div class="repeater">
+                        <template for:each={formData.links} for:item="link">
+                            <div key={link.id} class="repeater-item slide-in">
+                                <div class="repeater-fields">
+                                    <input type="text" class="form-input" value={link.label}
+                                           data-id={link.id} data-field="label" data-section="links"
+                                           onchange={handleRepeaterChange} placeholder="Label (e.g. LinkedIn)"/>
+                                    <input type="url" class="form-input" value={link.url}
+                                           data-id={link.id} data-field="url" data-section="links"
+                                           onchange={handleRepeaterChange} placeholder="https://..."/>
+                                </div>
+                                <button class="btn-remove" data-id={link.id} data-section="links" onclick={handleRemoveItem}>
+                                    <lightning-icon icon-name="utility:delete" size="xx-small"></lightning-icon>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+                    <button class="btn-add" data-section="links" onclick={handleAddItem}>
+                        <lightning-icon icon-name="utility:add" size="xx-small"></lightning-icon>
+                        Add Link
+                    </button>
+                </div>
+            </template>
+        </div>
+
+        <div class="form-footer">
+            <template if:false={isStep1}>
+                <button class="btn btn-secondary" onclick={handlePrev}>Back</button>
+            </template>
+            <template if:true={isStep1}>
+                <div></div>
+            </template>
+            <template if:false={isLastStep}>
+                <button class="btn btn-primary" onclick={handleNext}>Continue</button>
+            </template>
+            <template if:true={isLastStep}>
+                <button class="btn btn-success" onclick={handleSave} disabled={isSaving}>
+                    <template if:true={isSaving}>
+                        <span class="spinner-small"></span> Saving...
+                    </template>
+                    <template if:false={isSaving}>
+                        Save Resume
+                    </template>
+                </button>
+            </template>
+        </div>
+    </div>
+</template>

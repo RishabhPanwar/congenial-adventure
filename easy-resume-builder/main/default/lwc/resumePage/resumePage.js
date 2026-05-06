@@ -11,9 +11,12 @@ export default class ResumePage extends LightningElement {
     @wire(CurrentPageReference)
     handlePageReference(pageRef) {
         if (pageRef) {
-            this.urlSlug = pageRef.attributes?.urlName || pageRef.attributes?.recordId;
+            this.urlSlug = pageRef.state?.slug || pageRef.attributes?.urlName || pageRef.attributes?.recordId;
             if (this.urlSlug) {
                 this.fetchResume();
+            } else {
+                this.isLoading = false;
+                this.hasError = true;
             }
         }
     }

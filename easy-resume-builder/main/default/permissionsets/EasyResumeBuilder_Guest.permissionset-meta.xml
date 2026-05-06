@@ -147,4 +147,9 @@
         <field>Resume_Link__c.Sort_Order__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Resume__c.User__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
 </PermissionSet>

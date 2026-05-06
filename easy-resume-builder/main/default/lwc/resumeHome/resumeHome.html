@@ -1,0 +1,86 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="loader">
+            <div class="pulse-ring"></div>
+            <p class="loader-text">Loading...</p>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <template if:false={isAuthenticated}>
+            <c-resume-intro></c-resume-intro>
+        </template>
+
+        <template if:true={isAuthenticated}>
+            <div class="dashboard fade-in">
+                <header class="dashboard-header">
+                    <h1 class="dashboard-title">Resume Builder</h1>
+                    <p class="dashboard-subtitle">Create and manage your professional resume</p>
+                </header>
+
+                <div class="tabs">
+                    <button
+                        class={myResumeTabClass}
+                        onclick={handleMyResumeTab}>
+                        My Resume
+                    </button>
+                    <button
+                        class={createResumeTabClass}
+                        onclick={handleCreateTab}>
+                        {createTabLabel}
+                    </button>
+                    <div class="tab-indicator" style={tabIndicatorStyle}></div>
+                </div>
+
+                <div class="tab-content slide-up">
+                    <template if:true={showMyResume}>
+                        <template if:true={hasResume}>
+                            <div class="resume-preview-card fade-in">
+                                <div class="preview-header">
+                                    <div class="preview-avatar">
+                                        <span class="avatar-initials">{initials}</span>
+                                    </div>
+                                    <div class="preview-info">
+                                        <h2 class="preview-name">{resume.fullName}</h2>
+                                        <p class="preview-title">{resume.title}</p>
+                                    </div>
+                                </div>
+                                <div class="preview-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-number">{skillCount}</span>
+                                        <span class="stat-label">Skills</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number">{experienceCount}</span>
+                                        <span class="stat-label">Experiences</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-number">{certCount}</span>
+                                        <span class="stat-label">Certifications</span>
+                                    </div>
+                                </div>
+                                <div class="preview-actions">
+                                    <a href={resumeUrl} class="btn btn-primary">View Full Resume</a>
+                                </div>
+                            </div>
+                        </template>
+                        <template if:false={hasResume}>
+                            <div class="empty-state fade-in">
+                                <div class="empty-icon-wrapper">
+                                    <lightning-icon icon-name="standard:document" size="large"></lightning-icon>
+                                </div>
+                                <h3 class="empty-title">No Resume Yet</h3>
+                                <p class="empty-description">You haven't created a resume yet. Get started by clicking the button below!</p>
+                                <button class="btn btn-primary" onclick={handleCreateTab}>Create My Resume</button>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:true={showCreateForm}>
+                        <c-resume-form onsaved={handleResumeSaved}></c-resume-form>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </template>
+</template>
