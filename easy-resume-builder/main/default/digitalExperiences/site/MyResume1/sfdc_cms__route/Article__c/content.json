@@ -4,7 +4,7 @@
   "contentBody" : {
     "activeViewId" : "articleDetail",
     "configurationTags" : [ ],
-    "pageAccess" : "UseParent",
+    "pageAccess" : "Public",
     "routeType" : "custom-article",
     "urlPrefix" : "article"
   },

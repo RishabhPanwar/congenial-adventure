@@ -152,4 +152,9 @@
         <field>Resume__c.User__c</field>
         <readable>true</readable>
     </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Resume__c.Is_Public__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
 </PermissionSet>

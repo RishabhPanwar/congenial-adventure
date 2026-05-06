@@ -4,7 +4,7 @@ public without sharing class ResumeController {
     public static ResumeWrapper getResumeBySlug(String urlSlug) {
         List<Resume__c> resumes = [
             SELECT Id, Name, Full_Name__c, Title__c, Email__c, Phone__c,
-                   Location__c, Summary__c, Profile_Image_URL__c, URL_Slug__c,
+                   Location__c, Summary__c, Profile_Image_URL__c, URL_Slug__c, Is_Public__c,
                    (SELECT Id, Name, Category__c, Sort_Order__c
                     FROM Skills__r ORDER BY Sort_Order__c ASC),
                    (SELECT Id, Name, Role__c, Description__c, Start_Date__c,
@@ -24,7 +24,13 @@ public without sharing class ResumeController {
             return null;
         }
 
-        return buildWrapper(resumes[0]);
+        Resume__c r = resumes[0];
+        // If resume is not public, only the owner can view it
+        if (!r.Is_Public__c && (Auth.CommunitiesUtil.isGuestUser() || r.User__c != UserInfo.getUserId())) {
+            return null;
+        }
+
+        return buildWrapper(r);
     }
 
     @AuraEnabled(cacheable=true)
@@ -32,7 +38,7 @@ public without sharing class ResumeController {
         Id currentUserId = UserInfo.getUserId();
         List<Resume__c> resumes = [
             SELECT Id, Name, Full_Name__c, Title__c, Email__c, Phone__c,
-                   Location__c, Summary__c, Profile_Image_URL__c, URL_Slug__c,
+                   Location__c, Summary__c, Profile_Image_URL__c, URL_Slug__c, Is_Public__c,
                    (SELECT Id, Name, Category__c, Sort_Order__c
                     FROM Skills__r ORDER BY Sort_Order__c ASC),
                    (SELECT Id, Name, Role__c, Description__c, Start_Date__c,
@@ -53,6 +59,17 @@ public without sharing class ResumeController {
         }
 
         return buildWrapper(resumes[0]);
+    }
+
+    @AuraEnabled
+    public static Boolean togglePublicAccess(Id resumeId, Boolean isPublic) {
+        Resume__c resume = [SELECT Id, User__c FROM Resume__c WHERE Id = :resumeId LIMIT 1];
+        if (resume.User__c != UserInfo.getUserId()) {
+            throw new AuraHandledException('You do not have permission to modify this resume.');
+        }
+        resume.Is_Public__c = isPublic;
+        update resume;
+        return isPublic;
     }
 
     @AuraEnabled
@@ -165,6 +182,7 @@ public without sharing class ResumeController {
         wrapper.summary = r.Summary__c;
         wrapper.profileImageUrl = r.Profile_Image_URL__c;
         wrapper.urlSlug = r.URL_Slug__c;
+        wrapper.isPublic = r.Is_Public__c;
         wrapper.skills = r.Skills__r;
         wrapper.experiences = r.Experiences__r;
         wrapper.certifications = r.Certifications__r;
@@ -182,6 +200,7 @@ public without sharing class ResumeController {
         @AuraEnabled public String summary;
         @AuraEnabled public String profileImageUrl;
         @AuraEnabled public String urlSlug;
+        @AuraEnabled public Boolean isPublic;
         @AuraEnabled public List<Resume_Skill__c> skills;
         @AuraEnabled public List<Resume_Experience__c> experiences;
         @AuraEnabled public List<Resume_Certification__c> certifications;

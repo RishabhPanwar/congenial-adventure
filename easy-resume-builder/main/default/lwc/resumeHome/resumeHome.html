@@ -59,6 +59,27 @@
                                         <span class="stat-label">Certifications</span>
                                     </div>
                                 </div>
+                                <div class="share-section">
+                                    <div class="share-toggle">
+                                        <span class="share-label">Public Access</span>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked={resume.isPublic} onchange={handleTogglePublic}/>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                    <template if:true={resume.isPublic}>
+                                        <div class="share-link-box fade-in">
+                                            <span class="share-link-text">{publicUrl}</span>
+                                            <button class="btn-copy" onclick={handleCopyLink} title="Copy link">
+                                                <lightning-icon icon-name="utility:copy" size="xx-small"></lightning-icon>
+                                            </button>
+                                        </div>
+                                        <p class="share-hint">Anyone with this link can view your resume</p>
+                                    </template>
+                                    <template if:false={resume.isPublic}>
+                                        <p class="share-hint">Enable public access to share your resume with a link</p>
+                                    </template>
+                                </div>
                                 <div class="preview-actions">
                                     <a href={resumeUrl} class="btn btn-primary">View Full Resume</a>
                                 </div>
