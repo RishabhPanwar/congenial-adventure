@@ -1,42 +1,72 @@
-global class ResumeSelfRegHandler implements Auth.ConfigurableSelfRegHandler {
+global without sharing class ResumeSelfRegHandler implements Auth.ConfigurableSelfRegHandler {
+
+    public class RegException extends Exception {}
 
     global Id createUser(Id accountId, Id profileId, Map<SObjectField, String> registrationAttributes, String password) {
         String firstName = registrationAttributes.get(Schema.User.FirstName);
         String lastName = registrationAttributes.get(Schema.User.LastName);
         String email = registrationAttributes.get(Schema.User.Email);
 
-        RecordType personAcctRT = [SELECT Id FROM RecordType WHERE SObjectType = 'Account' AND DeveloperName = 'PersonAccount' LIMIT 1];
+        if (String.isBlank(lastName)) {
+            throw new RegException('Last name is required.');
+        }
+        if (String.isBlank(email)) {
+            throw new RegException('Email is required.');
+        }
 
-        Account personAccount = new Account();
-        personAccount.RecordTypeId = personAcctRT.Id;
-        personAccount.FirstName = firstName;
-        personAccount.LastName = lastName;
-        personAccount.PersonEmail = email;
-        insert personAccount;
+        // Use the shared business account provided by NetworkSelfRegistration.AccountId
+        Id parentAccountId = accountId;
+        if (parentAccountId == null) {
+            List<Account> accts = [SELECT Id FROM Account WHERE Name = 'MyResume Community Users' LIMIT 1];
+            if (!accts.isEmpty()) {
+                parentAccountId = accts[0].Id;
+            } else {
+                Account a = new Account(Name = 'MyResume Community Users');
+                insert a;
+                parentAccountId = a.Id;
+            }
+        }
 
-        personAccount = [SELECT Id, PersonContactId FROM Account WHERE Id = :personAccount.Id];
+        Contact c = new Contact();
+        c.FirstName = firstName;
+        c.LastName = lastName;
+        c.Email = email;
+        c.AccountId = parentAccountId;
+        insert c;
+
+        String alias = '';
+        if (String.isNotBlank(firstName)) {
+            alias += firstName.substring(0, Math.min(1, firstName.length()));
+        }
+        alias += lastName.substring(0, Math.min(7, lastName.length()));
+
+        String nickname = (String.isNotBlank(firstName) ? firstName : '') + lastName;
+        if (nickname.length() > 30) {
+            nickname = nickname.substring(0, 30);
+        }
+        nickname += String.valueOf(Math.round(Math.random() * 9999));
 
         User u = new User();
         u.FirstName = firstName;
         u.LastName = lastName;
         u.Email = email;
         u.Username = email + '.myresume';
-        u.CommunityNickname = firstName + lastName + String.valueOf(Math.round(Math.random() * 1000));
+        u.CommunityNickname = nickname;
         u.ProfileId = profileId;
-        u.ContactId = personAccount.PersonContactId;
-        u.Alias = (firstName != null && firstName.length() > 0 ? firstName.substring(0, 1) : '') + (lastName != null && lastName.length() >= 4 ? lastName.substring(0, 4) : lastName);
+        u.ContactId = c.Id;
+        u.Alias = alias;
         u.EmailEncodingKey = 'UTF-8';
         u.LanguageLocaleKey = 'en_US';
         u.LocaleSidKey = 'en_US';
         u.TimeZoneSidKey = 'America/Los_Angeles';
 
-        if (password != null) {
+        if (String.isNotBlank(password)) {
             Site.validatePassword(u, password, password);
         }
 
         insert u;
 
-        if (password != null) {
+        if (String.isNotBlank(password)) {
             System.setPassword(u.Id, password);
         }
 

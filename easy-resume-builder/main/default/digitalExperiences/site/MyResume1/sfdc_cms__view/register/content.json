@@ -38,7 +38,7 @@
                 "includePasswordField" : true,
                 "lastnameLabel" : "Last Name",
                 "passwordLabel" : "Create Password",
-                "regConfirmUrl" : "./CheckPasswordResetEmail",
+                "regConfirmUrl" : "./login",
                 "submitButtonLabel" : "Sign Up"
               },
               "definition" : "community_login:selfRegister",
