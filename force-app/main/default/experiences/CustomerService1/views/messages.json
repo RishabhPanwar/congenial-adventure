@@ -1,0 +1,23 @@
+{
+  "appPageId" : "97123d83-fe36-46e7-9a60-54d6b05833d0",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "2644b7a9-bc75-4fc2-9da5-1956c0824f9f",
+  "label" : "Messages",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "forceChatter:messages",
+      "id" : "131ed319-9fd5-4608-9f04-e8a9c2ba9662",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "443ffc52-e760-46c0-8367-87b5b8a9ebdc",
+    "regionName" : "content",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "messages"
+}

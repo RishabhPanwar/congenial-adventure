@@ -1,0 +1,60 @@
+{
+  "appPageId" : "913c888b-cdbf-4f4d-838c-91f66f9f3cf7",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "e923bf9f-feb7-4af9-bbb4-734d6a732bce",
+  "label" : "Home2",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "dd28ffbd-1fe8-4ec3-82ad-c45fa3f33218",
+          "columns" : [ {
+            "UUID" : "f9f692c9-f69f-4a3a-b9bd-4883391b12e6",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "dd28ffbd-1fe8-4ec3-82ad-c45fa3f33218",
+      "regions" : [ {
+        "id" : "f9f692c9-f69f-4a3a-b9bd-4883391b12e6",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a7f4fd5c-0b3d-4ce6-a5c2-6a49766442b4",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "<meta name=\"apple-XcelEnergy-app\" content=\"app-id=6471728020\">",
+        "description" : "",
+        "title" : "Home"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "1985d90d-9fad-4df5-872d-daf8c3b962a2",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "d26bca8c-e528-46f7-9cc5-f7da13188077",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "home"
+}

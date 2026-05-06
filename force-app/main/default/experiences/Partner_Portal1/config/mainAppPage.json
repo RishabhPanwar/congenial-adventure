@@ -1,0 +1,11 @@
+{
+  "cmsSettings" : { },
+  "currentThemeId" : "b324af52-e1a3-49b5-a7e4-a6861e90b8fa",
+  "headMarkup" : null,
+  "id" : "1de6fbb8-6310-4711-8226-e5f03d07f495",
+  "isLockerServiceEnabled" : true,
+  "isRelaxedCSPLevel" : false,
+  "label" : "main",
+  "templateName" : "PRM Community Template",
+  "type" : "appPage"
+}

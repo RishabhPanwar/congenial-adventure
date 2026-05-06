@@ -1,0 +1,39 @@
+{
+  "appPageId" : "97123d83-fe36-46e7-9a60-54d6b05833d0",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "1a905360-425d-4959-86ec-57e096beb679",
+  "label" : "Group Related List",
+  "regions" : [ {
+    "id" : "f3686eb5-b20d-42ee-af48-7ac1df19c95e",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customTitle" : "",
+        "parentRecordId" : "{!recordId}",
+        "relatedListName" : "{!relationshipApiName}",
+        "showBreadCrumbs" : true,
+        "showCustomTitle" : false,
+        "showManualRefreshButton" : true,
+        "showRowNumbers" : true
+      },
+      "componentName" : "forceCommunity:relatedList",
+      "id" : "31a9eb3d-f3fc-4404-8aa9-9950633c0d3a",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "015a4d9a-bf97-4d7e-8b26-ec2e88d6da86",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "cfaa5293-cfa7-4209-859e-533c1e85c905",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "relatedlist-0F9"
+}

@@ -1,0 +1,46 @@
+{
+  "appPageId" : "fc2aac5b-b730-4c06-8f46-78f3200b399b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "1decb362-171f-4360-a88c-af57b7efa461",
+  "label" : "Case List",
+  "regions" : [ {
+    "id" : "637cb74f-a0a7-4de5-8b6a-3c355d3e12fb",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "enableInlineEdit" : true,
+        "filterName" : "{!filterId}",
+        "layout" : "FULL",
+        "pageSize" : 25,
+        "scope" : "{!objectName}",
+        "showActionBar" : true,
+        "showChartsPanel" : true,
+        "showDisplay" : "showall",
+        "showFilterPanel" : true,
+        "showImageIcon" : true,
+        "showManualRefreshButton" : true,
+        "showObjectName" : true,
+        "showPinnedList" : true,
+        "showSearchBar" : true
+      },
+      "componentName" : "forceCommunity:objectHome",
+      "id" : "7416410d-9e66-4ce8-b67b-a0796d9bbc8d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "2e4d311a-8879-4814-93b7-9eca2b7cccfe",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "80e2b156-5010-4320-b217-fba2bbcd1abb",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "list-500"
+}

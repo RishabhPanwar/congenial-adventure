@@ -1,0 +1,52 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Contact Related List",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "dxpStyle" : { },
+            "sectionConfig" : "{\"UUID\":\"b62a9d10-6f73-4b28-b3d5-60a929537343\",\"columns\":[{\"UUID\":\"33cf0965-d9bb-40a6-bc48-03af7fe20811\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}"
+          },
+          "children" : [ {
+            "id" : "33cf0965-d9bb-40a6-bc48-03af7fe20811",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "b62a9d10-6f73-4b28-b3d5-60a929537343",
+          "type" : "component"
+        } ],
+        "id" : "5ac3f588-f07a-4c29-92f1-44a5b894363a",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "dxpStyle" : { },
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "1aaa53a6-ff37-4a5a-ae44-883cdab714cd",
+          "type" : "component"
+        } ],
+        "id" : "48e3efde-f65e-45b3-bf51-914842718448",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "b38f3522-7435-4a19-b105-0af7bb1f8e83",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "relatedlist-003"
+  },
+  "urlName" : "contact-related-list"
+}

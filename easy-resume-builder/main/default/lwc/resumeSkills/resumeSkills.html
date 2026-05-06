@@ -1,0 +1,15 @@
+<template>
+    <div class="skills-container">
+        <h3 class="skills-title">Skills</h3>
+        <template for:each={groupedSkills} for:item="group">
+            <div key={group.category} class="skill-group">
+                <h4 class="skill-category">{group.category}</h4>
+                <ul class="skill-list">
+                    <template for:each={group.items} for:item="skill">
+                        <li key={skill.Id} class="skill-item">{skill.Name}</li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+    </div>
+</template>

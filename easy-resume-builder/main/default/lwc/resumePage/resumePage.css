@@ -1,0 +1,125 @@
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+}
+
+.error-container {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #c23934;
+    font-size: 1.125rem;
+}
+
+.resume-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.resume-sidebar {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+}
+
+.resume-main {
+    min-width: 0;
+}
+
+.summary-text {
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-wrap;
+}
+
+.experience-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.experience-item:last-child {
+    border-bottom: none;
+}
+
+.exp-role {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+
+.exp-company {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0 0 0.5rem;
+}
+
+.exp-description {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #444;
+    white-space: pre-wrap;
+}
+
+.cert-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.cert-item:last-child {
+    border-bottom: none;
+}
+
+.cert-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+
+.cert-org {
+    font-size: 0.875rem;
+    color: #666;
+    margin: 0 0 0.25rem;
+}
+
+.cert-item a {
+    font-size: 0.875rem;
+    color: #0070d2;
+    text-decoration: none;
+}
+
+.link-item {
+    padding: 0.5rem 0;
+}
+
+.link-item a {
+    color: #0070d2;
+    text-decoration: none;
+    font-size: 0.9375rem;
+}
+
+.link-item a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .resume-layout {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .resume-sidebar {
+        position: static;
+    }
+}
+
+@media print {
+    .resume-layout {
+        grid-template-columns: 250px 1fr;
+        gap: 1rem;
+    }
+}

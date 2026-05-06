@@ -1,0 +1,15 @@
+.action-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #e5e5e5;
+    background: #fafafa;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media print {
+    .action-bar {
+        display: none;
+    }
+}

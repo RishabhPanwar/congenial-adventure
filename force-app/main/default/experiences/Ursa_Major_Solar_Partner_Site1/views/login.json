@@ -1,0 +1,38 @@
+{
+  "appPageId" : "7da2a501-cfda-41c7-bb6e-16a0da36d1d4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "020c0f4b-8f25-461b-8952-5eff9360d02d",
+  "label" : "Login",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : { },
+      "componentName" : "salesforceIdentity:communityLogo2",
+      "id" : "eddc48eb-575f-4438-9e61-9a4a5a58293e",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "058accb3-1727-42b6-bd29-580dec527f46",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Login"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "c515e20e-2857-4d00-be69-b50208bbc740",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "a6bdd4b9-ac10-44ed-a0c1-aead594b49ae",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "login-home"
+}

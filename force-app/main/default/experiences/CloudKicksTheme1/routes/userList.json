@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "8ee5a575-984f-4d87-a400-751a9c0caa3e",
+  "appPageId" : "803e85ca-cb5a-4a6e-af81-930203df1ab3",
+  "configurationTags" : [ ],
+  "devName" : "User_List",
+  "id" : "778f4959-7f6c-4dc6-97c8-5a42d55ac402",
+  "label" : "User List",
+  "routeType" : "list-005",
+  "type" : "route",
+  "urlPrefix" : "profile"
+}

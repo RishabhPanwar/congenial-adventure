@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "747edf33-eeb9-4530-acf7-5e783b9f3702",
+  "appPageId" : "913c888b-cdbf-4f4d-838c-91f66f9f3cf7",
+  "configurationTags" : [ ],
+  "devName" : "Record_Detail",
+  "id" : "c37058b4-e3c0-4113-8e53-001f712297cd",
+  "label" : "Record Detail",
+  "routeType" : "detail",
+  "type" : "route",
+  "urlPrefix" : "detail"
+}

@@ -1,0 +1,30 @@
+{
+  "forgotPasswordRouteId" : "b3871d20-aab5-4209-9e59-20b110b59ef4",
+  "isAvailableToGuests" : true,
+  "isFilteredComponentsView" : false,
+  "isProgressiveRenderingEnabled" : false,
+  "loginAppPageId" : "ecb6f202-8e0c-40fb-b32a-62327df202ba",
+  "mainAppPageId" : "aab77241-5241-4fc4-b643-9a25586366d6",
+  "preferredDomain" : "none",
+  "selfRegistrationRouteId" : "8b11c557-a9ae-4fce-81b6-e219ed7a0bc9",
+  "trustedSitesForScript" : [ {
+    "id" : "4997cf1e-5a9b-40a4-9059-23975fd943d0",
+    "isActive" : true,
+    "trustedSiteName" : "www.google-analytics.com",
+    "trustedSiteUrl" : "https://www.google-analytics.com",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "7f91c624-ee44-4042-a71e-1ce2e50eb293",
+    "isActive" : true,
+    "trustedSiteName" : "stats.g.doubleclick.net",
+    "trustedSiteUrl" : "https://stats.g.doubleclick.net",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "aa61655b-fb10-4612-9497-f03228a73cce",
+    "isActive" : true,
+    "trustedSiteName" : "www.googletagmanager.com",
+    "trustedSiteUrl" : "https://www.googletagmanager.com/gtag/js",
+    "type" : "trustedSitesForScripts"
+  } ],
+  "type" : "site"
+}

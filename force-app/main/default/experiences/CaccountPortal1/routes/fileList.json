@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "75c12638-f4e5-4bb9-b96b-00743e7aa74b",
+  "appPageId" : "b6979655-60b0-4bbd-a7b3-bf4d1137ac7a",
+  "configurationTags" : [ ],
+  "devName" : "File_List",
+  "id" : "9e4eaef5-2df0-4350-8ec1-7d798bdfa216",
+  "label" : "File List",
+  "routeType" : "list-069",
+  "type" : "route",
+  "urlPrefix" : "contentdocument"
+}

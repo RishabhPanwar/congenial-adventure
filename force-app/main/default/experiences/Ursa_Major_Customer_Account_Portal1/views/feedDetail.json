@@ -1,0 +1,37 @@
+{
+  "appPageId" : "3ffd3e85-ac18-439a-84c3-e453ab8f028b",
+  "componentName" : "siteforce:sldsTwoCol84Layout",
+  "dataProviders" : [ ],
+  "id" : "7553dce0-ea93-4689-a289-2e61e8fb9f1e",
+  "label" : "Feed Detail",
+  "regions" : [ {
+    "id" : "2bffb718-0866-4237-b25c-731cdf91a3e0",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "id" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:feedItemDetail",
+      "id" : "13ecff53-3f07-4b73-83fc-37fa17c5e67e",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "19dea149-849a-4d70-b6e6-38494fe4fb03",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "9d0b8629-428d-4841-9451-de436e117beb",
+    "regionName" : "sidebar",
+    "type" : "region"
+  }, {
+    "id" : "4123006d-dfab-4a1d-9dee-f106eb47f39f",
+    "regionName" : "footer",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "feeditem-generic"
+}

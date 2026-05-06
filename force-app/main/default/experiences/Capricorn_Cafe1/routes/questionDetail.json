@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "b7224e35-9c15-4201-bb2a-a54454891bb4",
+  "appPageId" : "a15cee31-88f3-4561-8de0-bc76bf3a980e",
+  "configurationTags" : [ ],
+  "devName" : "Question_Detail",
+  "id" : "47727b70-ff31-40a6-915a-2de9371cec13",
+  "label" : "Question Detail",
+  "routeType" : "feeditem",
+  "type" : "route",
+  "urlPrefix" : "question"
+}

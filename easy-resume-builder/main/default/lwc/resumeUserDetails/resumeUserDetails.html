@@ -1,0 +1,33 @@
+<template>
+    <div class="user-details">
+        <div class="user-header">
+            <template if:true={profileImageUrl}>
+                <img src={profileImageUrl} alt={fullName} class="profile-image" />
+            </template>
+            <div class="user-info">
+                <h1 class="user-name">{fullName}</h1>
+                <p class="user-title">{title}</p>
+                <div class="user-meta">
+                    <template if:true={email}>
+                        <span class="meta-item">
+                            <lightning-icon icon-name="utility:email" size="xx-small"></lightning-icon>
+                            {email}
+                        </span>
+                    </template>
+                    <template if:true={phone}>
+                        <span class="meta-item">
+                            <lightning-icon icon-name="utility:call" size="xx-small"></lightning-icon>
+                            {phone}
+                        </span>
+                    </template>
+                    <template if:true={location}>
+                        <span class="meta-item">
+                            <lightning-icon icon-name="utility:location" size="xx-small"></lightning-icon>
+                            {location}
+                        </span>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

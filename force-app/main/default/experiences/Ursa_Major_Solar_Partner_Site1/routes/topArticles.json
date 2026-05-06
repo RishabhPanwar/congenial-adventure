@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "93320c5e-c980-4ccb-86b3-9feade6fa0d2",
+  "appPageId" : "1f96c43b-15af-4a74-b116-8b9d230e5d67",
+  "configurationTags" : [ ],
+  "devName" : "Top_Articles",
+  "id" : "65610ffc-0069-4a7f-8be5-6184b5f62ace",
+  "label" : "Top Articles",
+  "pageAccess" : "UseParent",
+  "routeType" : "top-articles",
+  "type" : "route",
+  "urlPrefix" : "toparticles"
+}

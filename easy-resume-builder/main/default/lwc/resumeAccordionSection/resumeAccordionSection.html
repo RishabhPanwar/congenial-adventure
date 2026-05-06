@@ -1,0 +1,17 @@
+<template>
+    <div class="accordion-section">
+        <button class="accordion-header" onclick={toggleSection} aria-expanded={isOpenString}>
+            <h3 class="accordion-title">{sectionTitle}</h3>
+            <lightning-icon
+                icon-name={chevronIcon}
+                size="x-small"
+                class="chevron">
+            </lightning-icon>
+        </button>
+        <template if:true={_isOpen}>
+            <div class="accordion-body">
+                <slot></slot>
+            </div>
+        </template>
+    </div>
+</template>

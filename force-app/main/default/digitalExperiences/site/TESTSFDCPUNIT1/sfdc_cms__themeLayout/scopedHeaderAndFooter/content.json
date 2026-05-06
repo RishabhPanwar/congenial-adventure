@@ -1,0 +1,58 @@
+{
+  "type" : "sfdc_cms__themeLayout",
+  "title" : "Scoped Header and Footer",
+  "contentBody" : {
+    "component" : {
+      "attributes" : { },
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "dxpStyle" : { },
+            "sectionConfig" : "{\"UUID\":\"57de2ac1-6bfe-495a-a91c-b5ed837e2ad1\",\"columns\":[{\"UUID\":\"07f2b2bd-ab3a-4156-b6d7-50880780953d\",\"columnName\":\"Column 1\",\"columnKey\":\"headerSection\",\"columnWidth\":\"12\",\"seedComponents\":null}]}"
+          },
+          "children" : [ {
+            "id" : "07f2b2bd-ab3a-4156-b6d7-50880780953d",
+            "name" : "headerSection",
+            "title" : "Theme Header",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "57de2ac1-6bfe-495a-a91c-b5ed837e2ad1",
+          "type" : "component"
+        } ],
+        "id" : "6b39d58e-49da-4b39-96ba-7ba09964375c",
+        "name" : "header",
+        "title" : "Theme Header",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "dxpStyle" : { },
+            "sectionConfig" : "{\"UUID\":\"ad25abb2-3e82-42fe-8860-dfb17484bb3b\",\"columns\":[{\"UUID\":\"e2662b3a-16f0-41db-9b32-ef0c9b1f6b4d\",\"columnName\":\"Column 1\",\"columnKey\":\"footerSection\",\"columnWidth\":\"12\",\"seedComponents\":null}]}"
+          },
+          "children" : [ {
+            "id" : "e2662b3a-16f0-41db-9b32-ef0c9b1f6b4d",
+            "name" : "footerSection",
+            "title" : "Theme Footer",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "ad25abb2-3e82-42fe-8860-dfb17484bb3b",
+          "type" : "component"
+        } ],
+        "id" : "c28c1ceb-0860-4366-84ee-652e627f482a",
+        "name" : "footer",
+        "title" : "Theme Footer",
+        "type" : "region"
+      } ],
+      "definition" : "community_byo:scopedHeaderAndFooter",
+      "id" : "15779108-a714-432d-b873-d3512356dbdf",
+      "type" : "component"
+    }
+  },
+  "urlName" : "scoped-header-and-footer"
+}

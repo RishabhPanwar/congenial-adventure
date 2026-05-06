@@ -1,0 +1,54 @@
+{
+  "forgotPasswordRouteId" : "1855fb47-c751-4bd3-a9a8-e3a2fa6d952e",
+  "isAvailableToGuests" : true,
+  "isFilteredComponentsView" : false,
+  "isProgressiveRenderingEnabled" : false,
+  "loginAppPageId" : "f4396e6c-ce80-4f42-99e6-3d8750ce64a9",
+  "mainAppPageId" : "5f994a4c-d964-41ca-b7a7-82230a04186b",
+  "preferredDomain" : "none",
+  "selfRegistrationRouteId" : "60719324-be1b-4e69-a2ad-bc48061a5346",
+  "trustedSitesForScript" : [ {
+    "id" : "90617beb-a798-48f5-b9c2-b10d8e539ef3",
+    "isActive" : true,
+    "trustedSiteName" : "https://marketingassets.cloudsna.com",
+    "trustedSiteUrl" : "https://marketingassets.cloudsna.com",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "b6028984-836e-44fa-9184-b72ed99cb7f7",
+    "isActive" : true,
+    "trustedSiteName" : "www.google-analytics.com",
+    "trustedSiteUrl" : "https://www.google-analytics.com",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "b812121d-2d08-4a65-9bc3-e380c76d2ade",
+    "isActive" : true,
+    "trustedSiteName" : "stats.g.doubleclick.net",
+    "trustedSiteUrl" : "https://stats.g.doubleclick.net",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "941d3ec9-3a1f-402f-9ec6-d69df5f1a4c7",
+    "isActive" : true,
+    "trustedSiteName" : "www.googletagmanager.com",
+    "trustedSiteUrl" : "https://www.googletagmanager.com/gtag/js",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "f48dda4e-f68b-492e-b177-e169e354ef1f",
+    "isActive" : true,
+    "trustedSiteName" : "https://*.googletagmanager.com",
+    "trustedSiteUrl" : "https://*.googletagmanager.com",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "93a047bf-a6e5-43a5-a5f5-12949eddaabe",
+    "isActive" : true,
+    "trustedSiteName" : "https://*.google-analytics.com",
+    "trustedSiteUrl" : "https://*.google-analytics.com",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "9e3fc4cc-da08-4e03-9ec5-66d6bb10c8ab",
+    "isActive" : true,
+    "trustedSiteName" : "https://*.analytics.google.com",
+    "trustedSiteUrl" : "https://*.analytics.google.com",
+    "type" : "trustedSitesForScripts"
+  } ],
+  "type" : "site"
+}

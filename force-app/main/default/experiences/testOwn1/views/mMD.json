@@ -1,0 +1,38 @@
+{
+  "appPageId" : "b3a757e9-ced2-4d73-9fb7-5330fc25b799",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "735f9892-cb87-47a1-886b-efa84aa2e524",
+  "label" : "MMD",
+  "regions" : [ {
+    "id" : "54f503b9-08f4-4aa9-8897-92044a01272c",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "id" : "251c1010-b970-4ba9-aed5-1e771588c887",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "64b8a593-d313-4caf-ae7d-8b2d4cf3ca3a",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "MMD"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "6520c5cd-9901-44f5-a10b-4bdf4474a5f0",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "599d2afc-abe5-4e32-ba05-f528e19ce6ae",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "custom-mmd"
+}

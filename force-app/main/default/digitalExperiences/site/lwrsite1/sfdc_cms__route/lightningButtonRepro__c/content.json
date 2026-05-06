@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "awsRepro",
+  "contentBody" : {
+    "activeViewId" : "lightningButtonRepro",
+    "configurationTags" : [ ],
+    "pageAccess" : "UseParent",
+    "routeType" : "custom-lightningbuttonrepro",
+    "urlPrefix" : "awsRepro"
+  },
+  "urlName" : "lightningbuttonrepro"
+}

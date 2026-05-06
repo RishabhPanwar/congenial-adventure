@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "06170630-aaed-4efa-988a-8cd861022e46",
+  "appPageId" : "e8a3f2e0-1612-47fb-a566-d40b45fc872f",
+  "configurationTags" : [ ],
+  "devName" : "Create_Record",
+  "id" : "72525c7e-7c68-46f1-a3d2-9f7d8d8821b6",
+  "label" : "Create Record",
+  "routeType" : "createrecord",
+  "type" : "route",
+  "urlPrefix" : "createrecord"
+}

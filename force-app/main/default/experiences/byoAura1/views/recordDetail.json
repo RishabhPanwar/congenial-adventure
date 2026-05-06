@@ -1,0 +1,65 @@
+{
+  "appPageId" : "5f994a4c-d964-41ca-b7a7-82230a04186b",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "3013e6cd-e73d-46db-8a27-6d6bcadcefaa",
+  "label" : "Record Detail",
+  "regions" : [ {
+    "id" : "4c2b8beb-151e-4f88-a391-2fbc133d678d",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "recordId" : "{!recordId}"
+      },
+      "componentName" : "forceCommunity:recordHeadline",
+      "id" : "f1883769-2fa9-4cb6-876c-b9f27c6f951c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    }, {
+      "componentAttributes" : {
+        "detailsTabLabel" : "Details",
+        "discussionsTabLabel" : "Feed",
+        "recordId" : "{!recordId}",
+        "relatedTabLabel" : "Related",
+        "tab1Type" : "details",
+        "tab2Type" : "related",
+        "tab3Type" : "chatter",
+        "tab4Type" : "none",
+        "timelineTabLabel" : "Activity"
+      },
+      "componentName" : "forceCommunity:recordHomeTabs",
+      "id" : "08b1251c-9beb-4c7f-b20b-77cd21f6700d",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "289734ec-836b-4a3e-bae3-18b1b5e627d2",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "8da7ccdb-226d-4dc6-a072-d8f099e543f2",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Record._Object}: {!Record._Title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "9c683461-47ee-413f-9d56-495f89b40e34",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5781d4a0-a463-4deb-ab6c-cacd627b1519",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "detail"
+}

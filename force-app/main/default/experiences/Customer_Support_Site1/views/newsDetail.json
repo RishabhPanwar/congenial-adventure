@@ -1,0 +1,60 @@
+{
+  "appPageId" : "913c888b-cdbf-4f4d-838c-91f66f9f3cf7",
+  "componentName" : "siteforce:dynamicLayout",
+  "dataProviders" : [ ],
+  "id" : "52121dd0-b4c1-449f-a7f0-a01d3e4c7d9c",
+  "label" : "News Detail",
+  "regions" : [ {
+    "components" : [ {
+      "componentAttributes" : {
+        "background" : "background: rgba(0,0,0,0)",
+        "backgroundOverlay" : "rgba(0,0,0,0.5)",
+        "contentAreaWidth" : 100,
+        "sectionConfig" : {
+          "UUID" : "52fbaa49-a74a-46f7-b876-92bca7f4be49",
+          "columns" : [ {
+            "UUID" : "bea7d8f2-71fc-4337-8400-0674f2ce86c3",
+            "columnKey" : "1",
+            "columnName" : "Column 1",
+            "columnWidth" : "12",
+            "seedComponents" : [ ]
+          } ]
+        },
+        "sectionHeight" : 300
+      },
+      "componentName" : "forceCommunity:section",
+      "id" : "52fbaa49-a74a-46f7-b876-92bca7f4be49",
+      "regions" : [ {
+        "id" : "bea7d8f2-71fc-4337-8400-0674f2ce86c3",
+        "regionLabel" : "Column 1",
+        "regionName" : "1",
+        "renditionMap" : { },
+        "type" : "region"
+      } ],
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "bc7e4a85-516c-4a18-bc86-6ded1ef15b23",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "{!Content.contentTypeLabel}.{!Content.title}"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "23e2e403-c04f-42f2-8bd0-dc9826d8b212",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "39379b4c-7238-4f8f-b7d4-6113f22b5086",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Inner",
+  "type" : "view",
+  "viewType" : "managed-content-news"
+}

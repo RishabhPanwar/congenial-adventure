@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "565b6772-739b-41d1-9430-e7299d7d73f2",
+  "appPageId" : "aab77241-5241-4fc4-b643-9a25586366d6",
+  "configurationTags" : [ ],
+  "devName" : "Related_Record_List",
+  "id" : "f4cf8831-5b36-4010-8d01-e20d62545540",
+  "label" : "Related Record List",
+  "pageAccess" : "UseParent",
+  "routeType" : "relatedlist",
+  "type" : "route",
+  "urlPrefix" : "relatedlist"
+}

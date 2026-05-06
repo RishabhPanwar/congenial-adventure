@@ -1,0 +1,24 @@
+{
+  "type" : "sfdc_cms__mobilePublisherConfig",
+  "title" : "sites.core.NativeConfig",
+  "contentBody" : {
+    "nativeMobileNavConfig" : {
+      "ios" : {
+        "showBackButton" : true,
+        "showHamburgerMenuWithBackButton" : false
+      },
+      "global" : {
+        "showHamburgerMenu" : true
+      }
+    },
+    "nativeTabMenu" : {
+      "branding" : {
+        "iconTintColor" : "#005FB2",
+        "iconTintColorUnselected" : "#C9C5C5",
+        "barTintColor" : "#FFFFFF"
+      },
+      "menuItems" : [ ]
+    }
+  },
+  "urlName" : "sites-core-nativeconfig"
+}

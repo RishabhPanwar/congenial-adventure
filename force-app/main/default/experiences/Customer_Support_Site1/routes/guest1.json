@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "f4d0a7d0-6154-449e-b2f5-12f4e6388e7c",
+  "appPageId" : "913c888b-cdbf-4f4d-838c-91f66f9f3cf7",
+  "configurationTags" : [ ],
+  "devName" : "Guest_1__c",
+  "id" : "b0d2842d-97f0-4a48-aac7-562e82d7c569",
+  "label" : "Guest 1",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-guest-1",
+  "type" : "route",
+  "urlPrefix" : "guest-1"
+}

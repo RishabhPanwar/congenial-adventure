@@ -1,0 +1,12 @@
+{
+  "type" : "sfdc_cms__route",
+  "title" : "Test Datepicker",
+  "contentBody" : {
+    "activeViewId" : "Test_Datepicker",
+    "configurationTags" : [ ],
+    "pageAccess" : "UseParent",
+    "routeType" : "custom-test-datepicker",
+    "urlPrefix" : "test-datepicker"
+  },
+  "urlName" : "test-datepicker"
+}

@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "dfb6365a-0dfe-4a1a-9644-d7b34fa1fc4d",
+    "propertyOverrides" : {
+      "activeViewId" : "96cdd2a1-1a10-479e-a676-3e18df650dbc"
+    },
+    "targetId" : "fd878f0f-7d70-4124-a673-6472ecae001f",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_Home_Overview_for_Partners_Changed_Page",
+  "id" : "2b75741a-d57e-4be5-81be-21365750b57e",
+  "type" : "experienceVariation"
+}

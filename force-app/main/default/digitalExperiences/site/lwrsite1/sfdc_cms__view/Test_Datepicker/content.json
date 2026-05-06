@@ -1,0 +1,66 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Test Datepicker",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "componentSpacerSize" : "",
+            "dxpStyle" : { },
+            "maxContentWidth" : "",
+            "sectionColumnGutterWidth" : "",
+            "sectionConfig" : "{\"UUID\":\"c9121352-b854-4432-aa61-7eabd7a70ead\",\"columns\":[{\"UUID\":\"7b1b5535-3f17-40c7-b7af-1fd53d37fdc7\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}"
+          },
+          "children" : [ {
+            "children" : [ {
+              "attributes" : {
+                "dxpStyle" : { }
+              },
+              "definition" : "c:testComponent",
+              "id" : "038b0e09-5fd8-4f48-abad-c983ae923c4a",
+              "type" : "component"
+            } ],
+            "id" : "7b1b5535-3f17-40c7-b7af-1fd53d37fdc7",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "c9121352-b854-4432-aa61-7eabd7a70ead",
+          "type" : "component"
+        } ],
+        "id" : "ef7210bd-582d-4169-84f2-3b5de9357dd5",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "customHeadTags" : "",
+            "description" : "",
+            "dxpStyle" : { },
+            "pageTitle" : "Test Datepicker",
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "9c97f271-51c7-41a7-83b5-7ce27276a9ab",
+          "type" : "component"
+        } ],
+        "id" : "7fc058d7-5058-4020-a608-ee3f01674967",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "21a59c1e-204b-4667-91ad-54ea7054193a",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "custom-test-datepicker"
+  },
+  "urlName" : "test-datepicker"
+}

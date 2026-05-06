@@ -1,0 +1,52 @@
+{
+  "type" : "sfdc_cms__view",
+  "title" : "Case List",
+  "contentBody" : {
+    "component" : {
+      "children" : [ {
+        "children" : [ {
+          "attributes" : {
+            "backgroundImageConfig" : "",
+            "backgroundImageOverlay" : "rgba(0,0,0,0)",
+            "dxpStyle" : { },
+            "sectionConfig" : "{\"UUID\":\"db3bad8a-e402-4d60-824d-0b380054e075\",\"columns\":[{\"UUID\":\"a87ea7e5-d560-4ad1-895d-247d1eae84e2\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":[]}]}"
+          },
+          "children" : [ {
+            "id" : "a87ea7e5-d560-4ad1-895d-247d1eae84e2",
+            "name" : "col1",
+            "title" : "Column 1",
+            "type" : "region"
+          } ],
+          "definition" : "community_layout:section",
+          "id" : "db3bad8a-e402-4d60-824d-0b380054e075",
+          "type" : "component"
+        } ],
+        "id" : "8aedf6a1-b8fc-457e-b848-a07b7910e88d",
+        "name" : "content",
+        "title" : "Content",
+        "type" : "region"
+      }, {
+        "children" : [ {
+          "attributes" : {
+            "dxpStyle" : { },
+            "recordId" : "{!recordId}"
+          },
+          "definition" : "community_builder:seoAssistant",
+          "id" : "3a1e4f0a-b674-4658-b895-447b888964e3",
+          "type" : "component"
+        } ],
+        "id" : "ccc8b113-1d0d-43c6-8790-83878c039a52",
+        "name" : "sfdcHiddenRegion",
+        "title" : "sfdcHiddenRegion",
+        "type" : "region"
+      } ],
+      "definition" : "community_layout:sldsFlexibleLayout",
+      "id" : "8131b06f-5dce-47e7-ab1d-e4bbae6286fe",
+      "type" : "component"
+    },
+    "dataProviders" : [ ],
+    "themeLayoutType" : "Inner",
+    "viewType" : "list-500"
+  },
+  "urlName" : "case-list"
+}

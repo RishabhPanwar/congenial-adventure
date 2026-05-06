@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "153f1639-4dd5-4124-9bce-b3f301e80930",
+  "appPageId" : "1f96c43b-15af-4a74-b116-8b9d230e5d67",
+  "configurationTags" : [ ],
+  "devName" : "Case_List",
+  "id" : "2dbbbf22-83cb-43bc-96c0-97c4e1e003b8",
+  "label" : "Case List",
+  "routeType" : "list-500",
+  "type" : "route",
+  "urlPrefix" : "case"
+}

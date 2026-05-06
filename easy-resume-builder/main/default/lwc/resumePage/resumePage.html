@@ -1,0 +1,70 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="loading-container">
+            <lightning-spinner alternative-text="Loading resume..."></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:true={hasError}>
+        <div class="error-container">
+            <p>Resume not found.</p>
+        </div>
+    </template>
+
+    <template if:true={resume}>
+        <c-resume-action-bar ondownloadpdf={handleDownloadPdf}></c-resume-action-bar>
+
+        <div class="resume-layout">
+            <aside class="resume-sidebar">
+                <c-resume-skills skills={resume.skills}></c-resume-skills>
+            </aside>
+
+            <main class="resume-main">
+                <c-resume-user-details
+                    full-name={resume.fullName}
+                    title={resume.title}
+                    email={resume.email}
+                    phone={resume.phone}
+                    location={resume.location}
+                    profile-image-url={resume.profileImageUrl}>
+                </c-resume-user-details>
+
+                <c-resume-accordion-section
+                    section-title="Summary"
+                    is-open>
+                    <p class="summary-text">{resume.summary}</p>
+                </c-resume-accordion-section>
+
+                <c-resume-accordion-section section-title="Experience">
+                    <template for:each={resume.experiences} for:item="exp">
+                        <div key={exp.Id} class="experience-item">
+                            <h4 class="exp-role">{exp.Role__c}</h4>
+                            <p class="exp-company">{exp.Name} &bull; {exp.dateRange}</p>
+                            <p class="exp-description">{exp.Description__c}</p>
+                        </div>
+                    </template>
+                </c-resume-accordion-section>
+
+                <c-resume-accordion-section section-title="Certifications">
+                    <template for:each={resume.certifications} for:item="cert">
+                        <div key={cert.Id} class="cert-item">
+                            <h4 class="cert-name">{cert.Name}</h4>
+                            <p class="cert-org">{cert.Issuing_Organization__c}</p>
+                            <template if:true={cert.Credential_URL__c}>
+                                <a href={cert.Credential_URL__c} target="_blank" rel="noopener">View Credential</a>
+                            </template>
+                        </div>
+                    </template>
+                </c-resume-accordion-section>
+
+                <c-resume-accordion-section section-title="Useful Links">
+                    <template for:each={resume.links} for:item="link">
+                        <div key={link.Id} class="link-item">
+                            <a href={link.URL__c} target="_blank" rel="noopener">{link.Name}</a>
+                        </div>
+                    </template>
+                </c-resume-accordion-section>
+            </main>
+        </div>
+    </template>
+</template>

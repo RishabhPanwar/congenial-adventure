@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "bdf21e92-332e-46ee-9717-2067f6f76df1",
+  "appPageId" : "1f96c43b-15af-4a74-b116-8b9d230e5d67",
+  "configurationTags" : [ ],
+  "devName" : "User_Settings",
+  "id" : "212484e8-65e6-469f-9cd0-ecdb07bae3ae",
+  "label" : "User Settings",
+  "routeType" : "usersettings",
+  "type" : "route",
+  "urlPrefix" : "settings"
+}

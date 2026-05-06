@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "52121dd0-b4c1-449f-a7f0-a01d3e4c7d9c",
+  "appPageId" : "913c888b-cdbf-4f4d-838c-91f66f9f3cf7",
+  "configurationTags" : [ ],
+  "devName" : "News_Detail__c",
+  "id" : "249ba85d-63dc-496f-b37d-4f080c9b2076",
+  "label" : "News Detail",
+  "pageAccess" : "UseParent",
+  "routeType" : "managed-content-news",
+  "type" : "route",
+  "urlPrefix" : "news"
+}

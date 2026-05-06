@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "735f9892-cb87-47a1-886b-efa84aa2e524",
+  "appPageId" : "b3a757e9-ced2-4d73-9fb7-5330fc25b799",
+  "configurationTags" : [ ],
+  "devName" : "MMD__c",
+  "id" : "b9f8718d-d83f-43c2-917c-94721bb4cf50",
+  "label" : "MMD",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-mmd",
+  "type" : "route",
+  "urlPrefix" : "mmd"
+}

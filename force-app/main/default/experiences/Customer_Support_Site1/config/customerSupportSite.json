@@ -1,0 +1,30 @@
+{
+  "forgotPasswordRouteId" : "ea91d354-aaa3-4e32-bf15-1a98f21bbabf",
+  "isAvailableToGuests" : true,
+  "isFilteredComponentsView" : false,
+  "isProgressiveRenderingEnabled" : false,
+  "loginAppPageId" : "95f73671-868e-481a-b3f2-61b841ac49f5",
+  "mainAppPageId" : "913c888b-cdbf-4f4d-838c-91f66f9f3cf7",
+  "preferredDomain" : "none",
+  "selfRegistrationRouteId" : "91b2b64b-33ca-4c62-8c47-a0403e05f465",
+  "trustedSitesForScript" : [ {
+    "id" : "d9ddb415-e0ef-49f1-b8fc-cfdad6fd208f",
+    "isActive" : true,
+    "trustedSiteName" : "Test 1",
+    "trustedSiteUrl" : "https://www.google.com/",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "649be4aa-57e6-425c-abcb-c9f7c7966cc4",
+    "isActive" : true,
+    "trustedSiteName" : "Test 3",
+    "trustedSiteUrl" : "https://www.test3.com/",
+    "type" : "trustedSitesForScripts"
+  }, {
+    "id" : "80b019d1-f5be-48b7-bfc2-b82a6d14a78f",
+    "isActive" : true,
+    "trustedSiteName" : "Test 4",
+    "trustedSiteUrl" : "https://www.test4.com/",
+    "type" : "trustedSitesForScripts"
+  } ],
+  "type" : "site"
+}

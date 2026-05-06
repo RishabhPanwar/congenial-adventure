@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "f42f1fb6-eb76-49ff-9859-b314ad46ea6b",
+  "appPageId" : "803e85ca-cb5a-4a6e-af81-930203df1ab3",
+  "configurationTags" : [ ],
+  "devName" : "Custom_Search_Results__c",
+  "id" : "bfceba8f-682e-4869-807e-8d442954aea9",
+  "label" : "Custom Search Results",
+  "pageAccess" : "UseParent",
+  "routeType" : "custom-custom-search-results",
+  "type" : "route",
+  "urlPrefix" : "custom-search-results-"
+}

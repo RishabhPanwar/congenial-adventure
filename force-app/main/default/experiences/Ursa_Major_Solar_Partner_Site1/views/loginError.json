@@ -1,0 +1,48 @@
+{
+  "appPageId" : "7da2a501-cfda-41c7-bb6e-16a0da36d1d4",
+  "componentName" : "siteforce:sldsOneColLayout",
+  "dataProviders" : [ ],
+  "id" : "b6982e35-54b4-4626-860f-66a58a6adc4a",
+  "label" : "Login Error",
+  "regions" : [ {
+    "id" : "77b9382e-7243-442c-80d0-cc3dbad05d93",
+    "regionName" : "header",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "richTextValue" : "<div style=\"text-align: center;\">Invalid Page</div>"
+      },
+      "componentName" : "forceCommunity:richTextInline",
+      "id" : "eb8b56e2-68b5-4825-8658-4850c3e5a53c",
+      "renderPriority" : "NEUTRAL",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "56a6c100-b6e8-470c-a925-03fc8c3fe323",
+    "regionName" : "content",
+    "type" : "region"
+  }, {
+    "id" : "f0723d77-107c-4805-a5fd-268b4390d0b5",
+    "regionName" : "footer",
+    "type" : "region"
+  }, {
+    "components" : [ {
+      "componentAttributes" : {
+        "customHeadTags" : "",
+        "description" : "",
+        "title" : "Login Error"
+      },
+      "componentName" : "forceCommunity:seoAssistant",
+      "id" : "b6bb7cf9-ae35-4646-808e-cdde9b6119bf",
+      "renditionMap" : { },
+      "type" : "component"
+    } ],
+    "id" : "5c659fd8-60d0-49ce-9387-7cc9b70e23fb",
+    "regionName" : "sfdcHiddenRegion",
+    "type" : "region"
+  } ],
+  "themeLayoutType" : "Login",
+  "type" : "view",
+  "viewType" : "login-error"
+}

@@ -1,0 +1,12 @@
+{
+  "activeViewId" : "7474e919-dcaa-4d56-95ca-c13b41a74fde",
+  "appPageId" : "fc2aac5b-b730-4c06-8f46-78f3200b399b",
+  "configurationTags" : [ ],
+  "devName" : "Home",
+  "id" : "f487b356-9bb2-4590-be4b-c921c6cf9bfe",
+  "label" : "Home",
+  "pageAccess" : "UseParent",
+  "routeType" : "home",
+  "type" : "route",
+  "urlPrefix" : ""
+}

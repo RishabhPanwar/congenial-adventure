@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "cbe11f84-0a92-40f9-a3c3-1733828ab947",
+  "appPageId" : "0431f845-41ad-4d94-bc7a-206f29a0cfe9",
+  "configurationTags" : [ ],
+  "devName" : "Messages",
+  "id" : "da0bd9d8-e0f9-4bc8-902d-720fa93f3c0a",
+  "label" : "Messages",
+  "routeType" : "messages",
+  "type" : "route",
+  "urlPrefix" : "messages"
+}

@@ -1,0 +1,11 @@
+{
+  "activeViewId" : "e48e81f6-1305-4c64-8d2e-f49f6bdd338f",
+  "appPageId" : "1de6fbb8-6310-4711-8226-e5f03d07f495",
+  "configurationTags" : [ ],
+  "devName" : "Lead_Inspection",
+  "id" : "6ef48e46-ddf5-4a9d-a7d0-c53ab9cc5091",
+  "label" : "Lead Inspection",
+  "routeType" : "lead-inspection",
+  "type" : "route",
+  "urlPrefix" : "lead-inspection"
+}

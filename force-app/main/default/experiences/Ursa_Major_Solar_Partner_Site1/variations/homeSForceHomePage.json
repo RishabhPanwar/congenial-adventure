@@ -1,0 +1,13 @@
+{
+  "componentVariants" : [ {
+    "id" : "1d8f5cf6-bc6c-4f05-8014-d2a8d28abd95",
+    "propertyOverrides" : {
+      "activeViewId" : "5c80d766-31fa-4037-8f45-f07c11cf33db"
+    },
+    "targetId" : "6d0cc4eb-bdb6-4c2e-82d9-65ffc8405eb2",
+    "type" : "componentVariant"
+  } ],
+  "developerName" : "Home_sForce_Home_Page",
+  "id" : "89bcc057-971e-46f1-9cba-891d6af941ff",
+  "type" : "experienceVariation"
+}
