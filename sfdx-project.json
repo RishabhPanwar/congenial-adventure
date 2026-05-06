@@ -1,15 +1,11 @@
 {
   "packageDirectories": [
     {
-      "path": "force-app",
-      "default": true
-    },
-    {
       "path": "easy-resume-builder",
-      "default": false
+      "default": true
     }
   ],
-  "name": "LwcOrg",
+  "name": "EasyResumeBuilder",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
   "sourceApiVersion": "65.0"
